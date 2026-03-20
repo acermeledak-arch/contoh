@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANBK - Asesmen Nasional Berbasis Komputer</title>
+    <meta name="description" content="ANBK - Asesmen Nasional Berbasis Komputer - PUSMENDIK CBT Application">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0288D1;
+            --primary-dark: #01579B;
+            --primary-light: #4FC3F7;
+            --accent: #00BCD4;
+            --accent-gold: #FFD54F;
+            --bg: #E1F5FE;
+            --text: #1a1a2e;
+            --text-secondary: #546E7A;
+            --shadow: 0 4px 24px rgba(2, 136, 209, 0.10);
+            --shadow-lg: 0 12px 40px rgba(2, 136, 209, 0.18);
+            --radius: 20px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* === Header === */
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent) 100%);
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(1, 87, 155, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-circle {
+            width: 42px;
+            height: 42px;
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 213, 79, 0.4)); }
+            50% { filter: drop-shadow(0 0 12px rgba(255, 213, 79, 0.8)); }
+        }
+
+        .title-main {
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .title-sub {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            font-weight: 500;
+            display: block;
+        }
+
+        /* === Hero Section === */
+        .hero {
+            text-align: center;
+            padding: 48px 20px 20px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(79, 195, 247, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 40%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .hero-badge .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: #66BB6A;
+            border-radius: 50%;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* === Menu Grid === */
+        .menu-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px 20px 60px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* === Menu Card === */
+        .menu-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px 28px 36px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            transition: height var(--transition);
+        }
+
+        .menu-card:nth-child(1)::before {
+            background: linear-gradient(90deg, #1565C0, #42A5F5);
+        }
+        .menu-card:nth-child(2)::before {
+            background: linear-gradient(90deg, #2E7D32, #66BB6A);
+        }
+        .menu-card:nth-child(3)::before {
+            background: linear-gradient(90deg, #E65100, #FF9800);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .menu-card:hover::before {
+            height: 8px;
+        }
+
+        .menu-card:active {
+            transform: translateY(-4px) scale(0.98);
+        }
+
+        /* Icon Circle */
+        .card-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .menu-card:hover .card-icon {
+            transform: scale(1.08);
+        }
+
+        .card-icon-1 {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            box-shadow: 0 8px 24px rgba(21, 101, 192, 0.15);
+        }
+
+        .card-icon-2 {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            box-shadow: 0 8px 24px rgba(46, 125, 50, 0.15);
+        }
+
+        .card-icon-3 {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            box-shadow: 0 8px 24px rgba(230, 81, 0, 0.15);
+        }
+
+        .card-icon svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        /* Floating particles around icon */
+        .card-icon::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px dashed rgba(0,0,0,0.06);
+            animation: orbit 12s linear infinite;
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .menu-card:nth-child(1) .card-title { color: #1565C0; }
+        .menu-card:nth-child(2) .card-title { color: #2E7D32; }
+        .menu-card:nth-child(3) .card-title { color: #E65100; }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .menu-card:nth-child(1) .card-arrow {
+            color: #1565C0;
+            background: #E3F2FD;
+        }
+        .menu-card:nth-child(2) .card-arrow {
+            color: #2E7D32;
+            background: #E8F5E9;
+        }
+        .menu-card:nth-child(3) .card-arrow {
+            color: #E65100;
+            background: #FFF3E0;
+        }
+
+        .menu-card:hover .card-arrow {
+            gap: 10px;
+        }
+
+        .menu-card:nth-child(1):hover .card-arrow { background: #1565C0; color: white; }
+        .menu-card:nth-child(2):hover .card-arrow { background: #2E7D32; color: white; }
+        .menu-card:nth-child(3):hover .card-arrow { background: #E65100; color: white; }
+
+        /* === Footer === */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        /* === Floating decorations === */
+        .deco-circle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .deco-1 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(79, 195, 247, 0.1), transparent);
+            top: -100px;
+            right: -100px;
+        }
+
+        .deco-2 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 188, 212, 0.08), transparent);
+            bottom: -50px;
+            left: -50px;
+        }
+
+        /* === Responsive === */
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 14px; }
+
+            .card-icon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .card-icon svg {
+                width: 38px;
+                height: 38px;
+            }
+
+            .menu-card {
+                padding: 32px 24px 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header { padding: 0 16px; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F5F5F5; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="deco-circle deco-1"></div>
+    <div class="deco-circle deco-2"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo-circle">
+                <svg viewBox="0 0 40 40" width="40" height="40">
+                    <circle cx="20" cy="20" r="18" fill="#1565C0" stroke="#FFD54F" stroke-width="2"/>
+                    <text x="20" y="25" text-anchor="middle" fill="white" font-size="14" font-weight="bold">P</text>
+                </svg>
+            </div>
+            <div>
+                <span class="title-main">PUSMENDIK</span>
+                <span class="title-sub">CBT Application</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            PUSMENDIK 2025
+        </div>
+        <h1>Asesmen Nasional Berbasis Komputer</h1>
+        <p>Pilih salah satu asesmen di bawah ini untuk memulai</p>
+    </section>
+
+    <!-- Menu Grid -->
+    <div class="menu-container">
+        <div class="menu-grid">
+
+            <!-- Card 1: Survey Karakter -->
+            <a href="survey-karakter.html" class="menu-card" id="cardKarakter">
+                <div class="card-icon card-icon-1">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <path d="M24 4C12.96 4 4 12.96 4 24s8.96 20 20 20 20-8.96 20-20S35.04 4 24 4z" fill="#1565C0" opacity="0.15"/>
+                        <path d="M24 8c-8.84 0-16 7.16-16 16s7.16 16 16 16 16-7.16 16-16S32.84 8 24 8z" stroke="#1565C0" stroke-width="2.5" fill="none"/>
+                        <circle cx="18" cy="21" r="2.5" fill="#1565C0"/>
+                        <circle cx="30" cy="21" r="2.5" fill="#1565C0"/>
+                        <path d="M16 30c0 0 3 5 8 5s8-5 8-5" stroke="#1565C0" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M24 4v4M4 24h4M44 24h-4M24 44v-4" stroke="#42A5F5" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="37" cy="11" r="2" fill="#FFD54F"/>
+                        <circle cx="11" cy="37" r="1.5" fill="#4FC3F7"/>
+                    </svg>
+                </div>
+                <div class="card-title">Survey Karakter</div>
+                <div class="card-desc">Asesmen karakter untuk mengukur sikap, kebiasaan, dan nilai-nilai kepribadian peserta didik</div>
+                <span class="card-arrow">Mulai →</span>
+            </a>
+
+            <!-- Card 2: Survey Lingkungan Belajar -->
+            <a href="survey-lingkungan.html" class="menu-card" id="cardLingkungan">
+                <div class="card-icon card-icon-2">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <rect x="6" y="12" width="36" height="28" rx="4" fill="#2E7D32" opacity="0.12"/>
+                        <rect x="8" y="14" width="32" height="24" rx="3" stroke="#2E7D32" stroke-width="2.5" fill="none"/>
+                        <path d="M8 20h32" stroke="#2E7D32" stroke-width="2"/>
+                        <path d="M20 8v6M28 8v6" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="14" y="24" width="6" height="4" rx="1" fill="#66BB6A"/>
+                        <rect x="14" y="31" width="6" height="4" rx="1" fill="#A5D6A7"/>
+                        <rect x="24" y="24" width="6" height="4" rx="1" fill="#A5D6A7"/>
+                        <rect x="24" y="31" width="6" height="4" rx="1" fill="#66BB6A"/>
+                        <rect x="34" y="24" width="4" height="4" rx="1" fill="#C8E6C9"/>
+                        <circle cx="38" cy="12" r="2" fill="#FFD54F"/>
+                        <path d="M40 38l-3-3" stroke="#81C784" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="card-title">Survey Lingkungan Belajar</div>
+                <div class="card-desc">Asesmen tentang iklim keamanan, budaya sekolah, dan lingkungan belajar di satuan pendidikan</div>
+                <span class="card-arrow">Mulai →</span>
+            </a>
+
+            <!-- Card 3: Challenge -->
+            <a href="challenge.html" class="menu-card" id="cardChallenge">
+                <div class="card-icon card-icon-3">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <path d="M24 4L4 18l20 14 20-14L24 4z" fill="#E65100" opacity="0.1"/>
+                        <path d="M14 12h20v8c0 6-4.5 12-10 14C18.5 32 14 26 14 20V12z" stroke="#E65100" stroke-width="2.5" fill="none"/>
+                        <path d="M14 12h20" stroke="#E65100" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M24 20v6M24 29v2" stroke="#FF9800" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="24" cy="18" r="1.5" fill="#E65100"/>
+                        <path d="M10 14l-4 2v6l4-2" stroke="#FFB74D" stroke-width="2" fill="none"/>
+                        <path d="M38 14l4 2v6l-4-2" stroke="#FFB74D" stroke-width="2" fill="none"/>
+                        <path d="M20 40h8" stroke="#E65100" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M22 40v4h4v-4" stroke="#E65100" stroke-width="2" fill="none"/>
+                        <circle cx="10" cy="8" r="2" fill="#FFD54F"/>
+                        <circle cx="38" cy="8" r="1.5" fill="#FFCC80"/>
+                        <path d="M20 8l4-4 4 4" stroke="#FF9800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="card-title">Challenge</div>
+                <div class="card-desc">Tantangan soal-soal untuk mengasah kemampuan berpikir kritis dan pemecahan masalah</div>
+                <span class="card-arrow">Mulai →</span>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        PUSMENDIK 2025
+    </footer>
+
+    <script>
+        // Card entrance animation
+        const cards = document.querySelectorAll('.menu-card');
+        cards.forEach((card, i) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 200 + i * 150);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+/* ===========================
+   Challenge Mode Styles
+   =========================== */
+
+.challenge-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+}
+
+.challenge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    flex: 1;
+}
+
+@media (max-width: 800px) {
+    .challenge-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Panel Styles */
+.panel {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    border-top: 6px solid transparent;
+}
+
+.panel-left { border-top-color: #1565C0; }
+.panel-right { border-top-color: #2E7D32; }
+
+.panel-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #EEEEEE;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FAFAFA;
+}
+
+.header-karakter h3 { color: #1565C0; font-size: 18px; font-weight: 800; }
+.header-lingkungan h3 { color: #2E7D32; font-size: 18px; font-weight: 800; }
+
+.panel-body {
+    padding: 32px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.question-box {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 32px;
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Vertical Options */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.option-btn {
+    width: 100%;
+    padding: 16px 20px;
+    background: white;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.option-btn:hover {
+    border-color: var(--primary-light);
+    background: #F1F9FF;
+    transform: translateY(-2px);
+}
+
+.option-btn.selected-correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+}
+.option-btn.selected-wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: var(--error);
+}
+
+.opt-indicator {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #B0BEC5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.option-btn:hover .opt-indicator {
+    border-color: var(--primary);
+}
+
+.option-btn.selected-correct .opt-indicator {
+    border-color: var(--success);
+    background: var(--success);
+}
+.option-btn.selected-wrong .opt-indicator {
+    border-color: var(--error);
+    background: var(--error);
+}
+
+/* Local Panel Overlay */
+.panel-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.panel-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.success-mark {
+    width: 80px;
+    height: 80px;
+    background: var(--success);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    transform: scale(0);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.panel-overlay.active .success-mark {
+    transform: scale(1);
+}
+
+.panel-overlay h4 {
+    font-size: 24px;
+    color: var(--success);
+}
+
+/* Full Overlays */
+.full-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+}
+
+.full-overlay.active {
+    display: flex;
+}
+
+.full-overlay.success { background: rgba(46, 125, 50, 0.85); }
+.full-overlay.fail { background: rgba(198, 40, 40, 0.85); }
+.full-overlay.info { background: rgba(2, 136, 209, 0.85); }
+
+.overlay-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.overlay-card h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+.full-overlay.success h2 { color: var(--success); }
+.full-overlay.fail h2 { color: var(--error); }
+.full-overlay.info h2 { color: var(--primary); }
+
+.instruction {
+    font-size: 18px;
+    margin: 20px 0;
+    color: var(--text);
+    padding: 12px;
+    background: #F5F5F5;
+    border-radius: 8px;
+}
+
+.action-btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.action-btn.next-btn { background: var(--success); box-shadow: 0 4px 15px rgba(46,125,50,0.3); }
+.action-btn.fail-btn { background: var(--error); box-shadow: 0 4px 15px rgba(198,40,40,0.3); }
+
+.action-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.action-btn:active { transform: translateY(0); }
+
+.emoji-bounce { font-size: 70px; margin-bottom: 16px; animation: bounce 1s infinite; }
+.emoji-shake { font-size: 70px; margin-bottom: 16px; animation: shake 0.5s infinite; }
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px) rotate(-5deg); }
+    75% { transform: translateX(5px) rotate(5deg); }
+}
+
+/* Person Counter Header */
+.person-counter {
+    background: rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px solid rgba(255,255,255,0.4);
+}
